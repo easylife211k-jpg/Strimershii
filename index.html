@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Стримерши тг 18</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        darkBg: '#09090f',
+                        cardBg: '#12121f',
+                        neonPurple: '#9b51e0',
+                        neonPink: '#ff2e93',
+                        neonBlue: '#229ed9'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] px-5 py-2.5 rounded-full bg-[#1a1a2e]/95 border border-neonPurple/50 text-white text-sm font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2 backdrop-blur-md"></div>
+
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#09090f]/75 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-neonPurple via-neonPink to-neonBlue flex items-center justify-center shadow-lg shadow-neonPurple/30">
+                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                        <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                </div>
+                <span class="text-lg font-extrabold tracking-tight bg-gradient-to-r from-white via-purple-200 to-pink-300 bg-clip-text text-transparent">
+                    Стримерши тг 18
+                </span>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a id="headerTgBtn" href="https://t.me/ttgirls2" target="_blank" rel="noopener noreferrer"
+                   class="tg-btn px-3.5 sm:px-4 py-2 rounded-xl text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 shadow-lg">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                    <span id="headerTgBtnText" class="hidden sm:inline">Перейти в Telegram</span>
+                    <span class="sm:hidden">ТГ</span>
+                </a>
+
+                <button id="headerAdminBtn" onclick="openAdminModal('add')"
+                        class="hidden px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 hover:text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition">
+                    <svg class="w-4 h-4 text-neonPink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    <span class="hidden md:inline">Админка</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <div id="emptyState" class="hidden text-center py-24 rounded-3xl border border-dashed border-white/15 bg-white/[0.02]">
+            <p class="text-gray-400 mb-4">Галерея пока пуста</p>
+            <button id="emptyAddBtn" onclick="openAdminModal('add')" class="hidden tg-btn px-5 py-2.5 rounded-xl text-white text-sm font-semibold">
+                Добавить первое фото
+            </button>
+        </div>
+    </main>
+
+    <footer class="border-t border-white/5 py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between text-xs text-gray-500">
+            <span>&copy; 2026 Стримерши тг 18</span>
+            <button id="footerAuthBtn" onclick="handleFooterAuthClick()"
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-gray-600 hover:text-gray-300 hover:bg-white/5 transition">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span id="footerAuthText">Вход для админа</span>
+            </button>
+        </div>
+    </footer>
+
+    <button id="fabAddBtn" onclick="openAdminModal('add')"
+            class="hidden fixed bottom-6 right-6 z-40 w-14 h-14 rounded-2xl bg-gradient-to-br from-neonPurple to-neonPink text-white shadow-xl shadow-neonPink/30 items-center justify-center hover:scale-105 active:scale-95 transition"
+            title="Добавить фото">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+    </button>
+
+    <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4" onclick="closeLightbox(event)">
+        <button onclick="closeLightbox()" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <div class="max-w-md w-full flex flex-col items-center gap-4" onclick="event.stopPropagation()">
+            <div class="w-full aspect-[3/4] rounded-3xl overflow-hidden border border-white/15 bg-cardBg shadow-2xl">
+                <img id="lightboxImg" src="" alt="" class="w-full h-full object-cover">
+            </div>
+            <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-3 px-1">
+                <span id="lightboxNick" class="text-white font-semibold text-base truncate max-w-full"></span>
+                <a id="lightboxTgBtn" href="https://t.me/ttgirls2" target="_blank" rel="noopener noreferrer"
+                   class="tg-btn w-full sm:w-auto px-6 py-3 rounded-2xl text-white text-sm font-semibold inline-flex items-center justify-center gap-2 shrink-0">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                    <span id="lightboxTgText">Перейти в Telegram</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" onclick="closeLoginModal()">
+        <div class="w-full max-w-sm rounded-3xl bg-cardBg border border-white/10 shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+            <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between">
+                <h2 class="text-base font-bold text-white">Вход для админа</h2>
+                <button onclick="closeLoginModal()" class="w-8 h-8 rounded-lg hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center transition">✕</button>
+            </div>
+            <form id="loginForm" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-gray-300 mb-1.5">Email</label>
+                    <input type="email" id="loginEmail" placeholder="admin@example.com" class="w-full bg-darkBg border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-300 mb-1.5">Пароль</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" class="w-full bg-darkBg border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white">
+                </div>
+                <p id="loginError" class="hidden text-xs text-rose-400"></p>
+                <button type="submit" id="loginSubmitBtn" class="tg-btn w-full py-3 rounded-xl text-white text-sm font-semibold shadow-lg">Войти</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" onclick="closeAdminModal(event)">
+        <div class="w-full max-w-lg rounded-3xl bg-cardBg border border-white/10 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col" onclick="event.stopPropagation()">
+            <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-base font-bold text-white">Панель администратора</h2>
+                    <p id="adminEmailLabel" class="text-[11px] text-gray-400 truncate max-w-[220px]"></p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-semibold">Скрыть правку</button>
+                    <button onclick="closeAdminModal()" class="w-8 h-8 rounded-lg hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center">✕</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 p-2 gap-2 bg-darkBg/60 border-b border-white/10">
+                <button id="tabAddBtn" onclick="switchTab('add')" class="py-2 rounded-xl text-sm font-semibold bg-neonPurple/25 text-white border border-neonPurple/50">+ Добавить фото</button>
+                <button id="tabSettingsBtn" onclick="switchTab('settings')" class="py-2 rounded-xl text-sm font-semibold text-gray-400 hover:text-white">Настройки ТГ</button>
+            </div>
+
+            <div class="p-6 overflow-y-auto flex-1">
+                <form id="addPhotoForm" class="space-y-4">
+                    <input type="hidden" id="editItemId" value="">
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1.5">Загрузить фото с устройства</label>
+                        <label class="flex flex-col items-center justify-center w-full h-28 rounded-2xl border-2 border-dashed border-white/15 bg-darkBg/50 cursor-pointer overflow-hidden relative">
+                            <input type="file" id="photoFileInput" accept="image/*" class="hidden">
+                            <img id="filePreview" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover opacity-80">
+                            <div id="filePlaceholder" class="flex flex-col items-center gap-1 text-gray-400">
+                                <svg class="w-6 h-6 text-neonPink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="17 8 12 3 7 8"></polyline>
+                                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                                </svg>
+                                <span class="text-xs">Нажмите, чтобы выбрать файл</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1.5">Или ссылка на фото (URL)</label>
+                        <input type="url" id="photoUrlInput" placeholder="https://example.com/photo.jpg" class="w-full bg-darkBg border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1.5">Ник / имя</label>
+                        <input type="text" id="photoNickInput" placeholder="@mila_neon" class="w-full bg-darkBg border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1.5">Индивидуальная ссылка в ТГ</label>
+                        <input type="url" id="photoTgInput" placeholder="https://t.me/ttgirls2" class="w-full bg-darkBg border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white">
+                    </div>
+                    <label class="flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
+                        <input type="checkbox" id="photoCcBadgeInput">
+                        <span>Пометить карточку бейджем «СС»</span>
+                    </label>
+                    <div class="flex gap-2">
+                        <button type="submit" id="photoSubmitBtn" class="tg-btn flex-1 py-3 rounded-xl text-white text-sm font-semibold">Добавить в галерею</button>
+                        <button type="button" id="cancelEditBtn" onclick="resetPhotoForm()" class="hidden px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-sm">Отмена</button>
+                    </div>
+                </form>
+
+                <form id="settingsForm" class="space-y-4 hidden">
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1.5">Ссылка на Telegram по умолчанию</label>
+                        <input type="url" id="defaultTgUrlInput" required class="w-full bg-darkBg border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1.5">Текст на кнопке</label>
+                        <input type="text" id="defaultTgTextInput" required class="w-full bg-darkBg border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white">
+                    </div>
+                    <button type="submit" class="tg-btn w-full py-3 rounded-xl text-white text-sm font-semibold">Сохранить настройки</button>
+                    <button type="button" onclick="resetDemoData()" class="w-full py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-gray-400">Сбросить на 6 демо-карточек</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'streamer_tg_18_cards_v3';
+        const SETTINGS_KEY = 'streamer_tg_18_settings_v3';
+        const TG_ICON = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>`;
+        const EDIT_ICON = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>`;
+        const DEL_ICON = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+
+        function createNeonCardArt(title, c1, c2, c3, id) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800"><defs><linearGradient id="g${id}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c1}"/><stop offset="50%" stop-color="${c2}"/><stop offset="100%" stop-color="${c3}"/></linearGradient></defs><rect width="600" height="800" fill="url(#g${id})"/><circle cx="300" cy="300" r="95" fill="rgba(10,10,20,0.45)"/><path d="M135 720 C135 520, 465 520, 465 720 Z" fill="rgba(10,10,20,0.45)"/><text x="300" y="752" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="28" font-weight="700">${title}</text></svg>`;
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        const DEFAULT_SETTINGS = { tgUrl: 'https://t.me/ttgirls2', tgBtnText: 'Перейти в Telegram' };
+        const DEFAULT_ITEMS = [
+            { id: 'd1', nick: '@ksenia_play', img: createNeonCardArt('KSENIA PLAY', '#2a0845', '#6441a5', '#ff2e93', '1'), tgUrl: '', cc: true, createdAt: 6 },
+            { id: 'd2', nick: '@mila_neon', img: createNeonCardArt('MILA NEON', '#0f0c29', '#302b63', '#229ed9', '2'), tgUrl: '', cc: false, createdAt: 5 },
+            { id: 'd3', nick: '@daria_vibe', img: createNeonCardArt('DARIA VIBE', '#4a044e', '#a21caf', '#38bdf8', '3'), tgUrl: '', cc: false, createdAt: 4 },
+            { id: 'd4', nick: '@alina_tt', img: createNeonCardArt('ALINA TT', '#1e1b4b', '#7e22ce', '#ec4899', '4'), tgUrl: '', cc: true, createdAt: 3 },
+            { id: 'd5', nick: '@sofia_live', img: createNeonCardArt('SOFIA LIVE', '#0c4a6e', '#6d28d9', '#f43f5e', '5'), tgUrl: '', cc: false, createdAt: 2 },
+            { id: 'd6', nick: '@lera_stream', img: createNeonCardArt('LERA STREAM', '#3b0764', '#be185d', '#22d3ee', '6'), tgUrl: '', cc: false, createdAt: 1 }
+        ];
+
+        let settings = { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') };
+        let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || [...DEFAULT_ITEMS];
+        let isAdmin = true;
+        let uploadedDataUrl = '';
+        let editingId = '';
+
+        const saveAll = () => {
+            localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        };
+        const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        const showToast = (t) => {
+            const el = document.getElementById('toast');
+            el.textContent = t;
+            el.classList.remove('opacity-0', 'translate-y-2');
+            setTimeout(() => el.classList.add('opacity-0', 'translate-y-2'), 2400);
+        };
+        const updateHeaderTg = () => {
+            document.getElementById('headerTgBtn').href = settings.tgUrl || DEFAULT_SETTINGS.tgUrl;
+            document.getElementById('headerTgBtnText').textContent = settings.tgBtnText || DEFAULT_SETTINGS.tgBtnText;
+        };
+        const updateAdminUI = () => {
+            document.getElementById('headerAdminBtn').classList.toggle('hidden', !isAdmin);
+            const fab = document.getElementById('fabAddBtn');
+            fab.classList.toggle('hidden', !isAdmin);
+            fab.classList.toggle('flex', isAdmin);
+            document.getElementById('emptyAddBtn').classList.toggle('hidden', !isAdmin);
+            document.getElementById('footerAuthText').textContent = isAdmin ? 'Панель админа' : 'Вход для админа';
+            document.getElementById('adminEmailLabel').textContent = isAdmin ? 'Локальное сохранение' : '';
+            renderGallery();
+        };
+
+        function renderGallery() {
+            const grid = document.getElementById('galleryGrid');
+            const empty = document.getElementById('emptyState');
+            if (!items.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
+            empty.classList.add('hidden');
+            grid.innerHTML = items.map(item => {
+                const url = (item.tgUrl || '').trim() || settings.tgUrl || DEFAULT_SETTINGS.tgUrl;
+                return `
+                <article class="card-frame${item.cc ? ' cc-card' : ''} group relative bg-cardBg border border-white/10 rounded-3xl overflow-hidden flex flex-col">
+                    ${item.cc ? '<span class="cc-badge">СС</span>' : ''}
+                    ${isAdmin ? `<div class="absolute top-3 right-3 z-20 flex gap-1.5">
+                        <button onclick="openEditModal('${esc(item.id)}')" class="w-8 h-8 rounded-full bg-black/65 hover:bg-neonPurple text-white flex items-center justify-center transition" title="Редактировать">${EDIT_ICON}</button>
+                        <button onclick="deleteItem('${esc(item.id)}')" class="w-8 h-8 rounded-full bg-black/65 hover:bg-rose-500 text-white flex items-center justify-center transition" title="Удалить">${DEL_ICON}</button>
+                    </div>` : ''}
+                    <div class="relative aspect-[3/4] w-full overflow-hidden bg-darkBg cursor-pointer" onclick="openLightbox('${esc(item.id)}')">
+                        <img src="${esc(item.img)}" alt="${esc(item.nick)}" class="card-img w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <div class="p-4 flex flex-col gap-3">
+                        ${item.nick ? `<span class="text-sm font-semibold text-white truncate">${esc(item.nick)}</span>` : ''}
+                        <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="tg-btn w-full py-2.5 px-4 rounded-xl text-white text-sm font-semibold inline-flex items-center justify-center gap-2">${TG_ICON}<span>${esc(settings.tgBtnText)}</span></a>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function compressImage(file) {
+            return new Promise((res, rej) => {
+                const r = new FileReader();
+                r.onerror = rej;
+                r.onload = (e) => {
+                    const img = new Image();
+                    img.onerror = rej;
+                    img.onload = () => {
+                        const scale = Math.min(1, 720 / img.width);
+                        const c = document.createElement('canvas');
+                        c.width = Math.round(img.width * scale);
+                        c.height = Math.round(img.height * scale);
+                        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                        res(c.toDataURL('image/jpeg', 0.72));
+                    };
+                    img.src = e.target.result;
+                };
+                r.readAsDataURL(file);
+            });
+        }
+
+        window.handleFooterAuthClick = () => isAdmin ? openAdminModal('add') : (document.getElementById('loginModal').classList.remove('hidden'), document.getElementById('loginModal').classList.add('flex'));
+        window.closeLoginModal = () => { const m = document.getElementById('loginModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+        window.logoutAdmin = () => { isAdmin = false; closeAdminModal(); updateAdminUI(); showToast('Правка скрыта'); };
+        window.openLightbox = (id) => {
+            const it = items.find(x => x.id === id); if (!it) return;
+            document.getElementById('lightboxImg').src = it.img;
+            document.getElementById('lightboxNick').textContent = it.nick || '';
+            document.getElementById('lightboxTgBtn').href = (it.tgUrl || '').trim() || settings.tgUrl || DEFAULT_SETTINGS.tgUrl;
+            document.getElementById('lightboxTgText').textContent = settings.tgBtnText;
+            const lb = document.getElementById('lightbox'); lb.classList.remove('hidden'); lb.classList.add('flex');
+        };
+        window.closeLightbox = () => { const lb = document.getElementById('lightbox'); lb.classList.add('hidden'); lb.classList.remove('flex'); };
+        window.openAdminModal = (tab = 'add') => {
+            if (!isAdmin) return;
+            document.getElementById('defaultTgUrlInput').value = settings.tgUrl;
+            document.getElementById('defaultTgTextInput').value = settings.tgBtnText;
+            switchTab(tab);
+            const m = document.getElementById('adminModal'); m.classList.remove('hidden'); m.classList.add('flex');
+        };
+        window.closeAdminModal = () => { const m = document.getElementById('adminModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+        window.switchTab = (tab) => {
+            const isAdd = tab === 'add';
+            document.getElementById('addPhotoForm').classList.toggle('hidden', !isAdd);
+            document.getElementById('settingsForm').classList.toggle('hidden', isAdd);
+        };
+        window.resetPhotoForm = () => {
+            editingId = ''; uploadedDataUrl = '';
+            document.getElementById('addPhotoForm').reset();
+            document.getElementById('filePreview').classList.add('hidden');
+            document.getElementById('filePlaceholder').classList.remove('opacity-0');
+            document.getElementById('photoSubmitBtn').textContent = 'Добавить в галерею';
+            document.getElementById('cancelEditBtn').classList.add('hidden');
+        };
+        window.openEditModal = (id) => {
+            const it = items.find(x => x.id === id); if (!it) return;
+            editingId = id; uploadedDataUrl = '';
+            document.getElementById('photoNickInput').value = it.nick || '';
+            document.getElementById('photoTgInput').value = it.tgUrl || '';
+            document.getElementById('photoUrlInput').value = it.img.startsWith('http') ? it.img : '';
+            document.getElementById('photoCcBadgeInput').checked = Boolean(it.cc);
+            const p = document.getElementById('filePreview'); p.src = it.img; p.classList.remove('hidden');
+            document.getElementById('filePlaceholder').classList.add('opacity-0');
+            document.getElementById('photoSubmitBtn').textContent = 'Сохранить изменения';
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+            openAdminModal('add');
+        };
+        window.deleteItem = (id) => { items = items.filter(x => x.id !== id); saveAll(); renderGallery(); showToast('Удалено'); };
+        window.resetDemoData = () => { items = DEFAULT_ITEMS.map((d, i) => ({ ...d, id: 'd' + Date.now() + i })); saveAll(); renderGallery(); closeAdminModal(); showToast('Демо загружено'); };
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => { e.preventDefault(); isAdmin = true; closeLoginModal(); updateAdminUI(); });
+        document.getElementById('photoFileInput').addEventListener('change', async (e) => {
+            const f = e.target.files[0]; if (!f) return;
+            uploadedDataUrl = await compressImage(f);
+            const p = document.getElementById('filePreview'); p.src = uploadedDataUrl; p.classList.remove('hidden');
+            document.getElementById('filePlaceholder').classList.add('opacity-0');
+        });
+        document.getElementById('addPhotoForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const url = document.getElementById('photoUrlInput').value.trim();
+            const nick = document.getElementById('photoNickInput').value.trim();
+            const tgUrl = document.getElementById('photoTgInput').value.trim();
+            const cc = document.getElementById('photoCcBadgeInput').checked;
+            const existing = editingId ? items.find(x => x.id === editingId) : null;
+            const img = uploadedDataUrl || url || (existing ? existing.img : '');
+            if (!img) return showToast('Нужно фото или ссылка');
+            if (existing) Object.assign(existing, { nick, img, tgUrl, cc });
+            else items.unshift({ id: 'c_' + Date.now(), nick, img, tgUrl, cc, createdAt: Date.now() });
+            saveAll(); resetPhotoForm(); closeAdminModal(); renderGallery(); showToast('Сохранено');
+        });
+        document.getElementById('settingsForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            settings.tgUrl = document.getElementById('defaultTgUrlInput').value.trim() || DEFAULT_SETTINGS.tgUrl;
+            settings.tgBtnText = document.getElementById('defaultTgTextInput').value.trim() || DEFAULT_SETTINGS.tgBtnText;
+            saveAll(); updateHeaderTg(); renderGallery(); closeAdminModal(); showToast('Настройки сохранены');
+        });
+
+        updateHeaderTg();
+        updateAdminUI();
+    </script>
+</body>
+</html>
